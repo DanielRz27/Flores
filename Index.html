@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="DATOS/css/style.css">
+    <link rel="icon" href="DATOS/img/flowers.png" type="image/x-icon">
+    <title>FLORES</title>
+
+    <!-- SOLO LA MODIFICACIÓN -->
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        .fall {
+            position: fixed;
+            top: -10%;
+            font-size: 24px;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CORAZONES Y FLORES -->
+    <script>
+        const items = ["❤️", "🌸"];
+
+        function createFall() {
+            const fall = document.createElement("div");
+            fall.classList.add("fall");
+            fall.innerHTML = items[Math.floor(Math.random() * items.length)];
+            fall.style.left = Math.random() * 100 + "vw";
+            fall.style.animationDuration = (3 + Math.random() * 4) + "s";
+            fall.style.fontSize = (20 + Math.random() * 20) + "px";
+            document.body.appendChild(fall);
+
+            setTimeout(() => {
+                fall.remove();
+            }, 7000);
+        }
+
+        setInterval(createFall, 300);
+    </script>
+
+    <!-- TU CONTENIDO ORIGINAL -->
+    <div class="greetings">
+        <span>H</span>
+        <span>O</span>
+        <span>L</span>
+        <span>I</span>
+        <span>I</span>
+        <span>I</span>
+    </div>
+
+    <div class="greetings">
+        <span>Y</span>
+        <span>E</span>
+        <span>R</span>
+        <span>I</span>
+        <span>I</span>
+        <span>I</span>
+    </div>
+
+    <div class="description">
+        <span>SON PARA TI <3</span>
+    </div>
+
+    <div class="button">
+        <button>
+            <a href="DATOS/FLORES.html">PRESIONA AQUI</a>
+        </button>
+    </div>
+
+</body>
+</html>
